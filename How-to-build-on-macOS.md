@@ -22,7 +22,8 @@ Compile samd21
 cmake ../ -DARDUINO_CORE_PATH=$HOME/Library/Arduino15/packages/Seeeduino/hardware/samd/$COREVER -DTOOLCHAIN=$HOME/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/4.8.3-2014q1/bin  -DBOARD=seeeduino_m0 -DARDUINO_VERIANT=arduino_zero
 ```
 
-Burn
+Flash your board
 ```shell
-$HOME/Library/Arduino15/packages/arduino/tools/bossac/1.8.0-48-gb176eee/bossac -i -d --port=tty.usbmodem14201  -i -e -w -v -R  Ardupy.bin
+#Grove UI board
+$HOME/.arduino15/packages/arduino/tools/bossac/1.8.0-48-gb176eee/bossac -i -d --port=ttyACM0 -U -i --offset=0x4000 -w -v Ardupy.bin -R
 ```
